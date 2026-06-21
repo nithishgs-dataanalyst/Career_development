@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign Up</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg">
+
+<div class="card">
+<h2>Create Account</h2>
+
+<input type="text" id="name" placeholder="Full Name">
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<input type="number" id="age" placeholder="Age">
+<input type="text" id="phone" placeholder="Phone">
+<input type="text" id="address" placeholder="Address">
+
+<button onclick="signup()">Sign Up</button>
+
+</div>
+
+<script>
+function signup(){
+    let user = {
+        name: name.value,
+        email: email.value,
+        password: password.value,
+        age: age.value,
+        phone: phone.value,
+        address: address.value
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+    alert("Account Created!");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

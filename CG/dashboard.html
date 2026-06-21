@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg">
+
+<div class="card">
+<h2>Your Profile</h2>
+
+<div id="profile"></div>
+
+<button onclick="editProfile()">Edit</button>
+<button onclick="goEducation()">Education</button>
+
+</div>
+
+<script>
+let user = JSON.parse(localStorage.getItem("user"));
+
+function display(){
+document.getElementById("profile").innerHTML = `
+Name: ${user.name}<br>
+Email: ${user.email}<br>
+Age: ${user.age}<br>
+Phone: ${user.phone}<br>
+Address: ${user.address}
+`;
+}
+
+display();
+
+function editProfile(){
+window.location.href="signup.html";
+}
+
+function goEducation(){
+window.location.href="education.html";
+}
+</script>
+
+</body>
+</html>

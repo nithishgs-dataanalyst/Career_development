@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Guidance - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg">
+
+<div class="card">
+    <h1>🎓 Career Guidance</h1>
+    <h2>Login</h2>
+
+    <input type="email" id="loginEmail" placeholder="Enter Email">
+    
+    <div class="password-box">
+        <input type="password" id="loginPassword" placeholder="Enter Password">
+        <span onclick="togglePassword()">👁</span>
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <p onclick="forgotPassword()" class="link">Forgot Password?</p>
+
+    <button onclick="googleLogin()" class="google">Login with Google</button>
+    <button onclick="linkedinLogin()" class="linkedin">Login with LinkedIn</button>
+
+    <p>Don't have account? 
+        <a href="signup.html">Sign Up</a>
+    </p>
+
+    <div id="message"></div>
+</div>
+
+<script>
+function togglePassword(){
+    let pass = document.getElementById("loginPassword");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+function login(){
+    let email = document.getElementById("loginEmail").value;
+    let pass = document.getElementById("loginPassword").value;
+
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if(user && user.email === email && user.password === pass){
+        window.location.href = "dashboard.html";
+    } else {
+        document.getElementById("message").innerHTML = "Invalid Login!";
+    }
+}
+
+function forgotPassword(){
+    let email = prompt("Enter your registered email:");
+    let user = JSON.parse(localStorage.getItem("user"));
+    if(user && user.email === email){
+        alert("Your Password is: " + user.password);
+    } else {
+        alert("Email not found");
+    }
+}
+
+function googleLogin(){
+    document.getElementById("message").innerHTML = 
+    '<input type="email" placeholder="Enter Google Email">';
+}
+
+function linkedinLogin(){
+    document.getElementById("message").innerHTML = 
+    '<input type="text" placeholder="Enter LinkedIn Profile URL">';
+}
+</script>
+
+</body>
+</html>

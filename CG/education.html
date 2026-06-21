@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Education</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg">
+
+<div class="card">
+<h2>Education & Experience</h2>
+
+<input type="text" id="qualification" placeholder="Highest Qualification">
+<input type="text" id="experience" placeholder="Experience">
+<input type="text" id="certificate" placeholder="Certificates">
+
+<button onclick="saveEducation()">Save</button>
+<button onclick="goJobs()">View Suggested Jobs</button>
+
+</div>
+
+<script>
+function saveEducation(){
+let edu = {
+qualification: qualification.value,
+experience: experience.value,
+certificate: certificate.value
+};
+
+localStorage.setItem("education", JSON.stringify(edu));
+alert("Saved!");
+}
+
+function goJobs(){
+window.location.href="jobs.html";
+}
+</script>
+
+</body>
+</html>
